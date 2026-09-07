@@ -1,0 +1,6 @@
+interface:
+  display_name: "Research Code Review"
+  short_description: "Audit scientific validity of deep learning experiments"
+  default_prompt: "Use $research-code-review for a read-only Full Research Audit of this project's training, evaluation, metrics, data splits, and distributed execution for errors that could invalidate paper results."
+policy:
+  allow_implicit_invocation: true
