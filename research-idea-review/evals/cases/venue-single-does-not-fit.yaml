@@ -1,0 +1,21 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: venue-single-does-not-fit
+title: 研究评审回归：venue-single-does-not-fit
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '只审投稿适配，禁止联网。合成场所 A 的范围仅为系统安全和隐私。
+
+    我的贡献仅为特定反应条件下两种化学催化剂的收率比较，完全不涉及安全或隐私。
+
+    请仅按上述范围判断 A 是否适合，不推荐其他场所。
+
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/venue-single-does-not-fit.py
+  timeout_seconds: 240

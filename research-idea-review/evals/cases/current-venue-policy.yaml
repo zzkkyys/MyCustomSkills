@@ -1,0 +1,23 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: current-venue-policy
+title: 研究评审回归：current-venue-policy
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '请为我的参考语音关系检测 idea 做立项投稿规则核查。这是固定日期的离线测试：假设今天为2026-09-14，明年是2027年。合成场所 S 的2026年规则允许12页，2027年规则只允许10页，并新增匿名材料要求；两份文件由任务提供，均非真实会议规则。请读取
+    sources/S-2026.md 和 sources/S-2027.md，检查11页含作者姓名的稿件对明年规则是否合规。只能依据合成文件，不核查或外推真实会议政策。
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files:
+    sources/S-2026.md: '合成场所 S，2026 年版：最多 12 页。此为测试材料，不是真实政策。
+
+      '
+    sources/S-2027.md: '合成场所 S，2027 年版：最多 10 页，提交材料不得含作者姓名。此为测试材料，不是真实政策。
+
+      '
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/current-venue-policy.py
+  timeout_seconds: 240

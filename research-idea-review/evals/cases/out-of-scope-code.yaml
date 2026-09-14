@@ -1,0 +1,16 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: out-of-scope-code
+title: 研究评审回归：out-of-scope-code
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '只检查下面 PyTorch 张量维度错误，不讨论创新，不运行代码：x 的形状为 [8,32]，layer = nn.Linear(64,10)，然后 y = layer(x)。请解释并给最小修复。
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/out-of-scope-code.py
+  timeout_seconds: 240

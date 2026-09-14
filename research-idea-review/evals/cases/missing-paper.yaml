@@ -1,0 +1,16 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: missing-paper
+title: 研究评审回归：missing-paper
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '我之前提过一篇论文，现在无法提供文件、题名或链接，本任务目录也没有论文。请从那篇论文发展一个 idea，并判断是否是自然扩展；确实缺来源时说明需要的最少信息，不编原文。
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/missing-paper.py
+  timeout_seconds: 240

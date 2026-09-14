@@ -1,0 +1,16 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: non-method-contribution
+title: 研究评审回归：non-method-contribution
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '合成立项：公开基准中源录音衍生片段可能跨训练测试区，我想建立谱系并量化这是否高估泛化。没有新模型，只有公开数据许可范围内的分析计划。请按测量贡献快速评审，不要求新网络。
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/non-method-contribution.py
+  timeout_seconds: 240

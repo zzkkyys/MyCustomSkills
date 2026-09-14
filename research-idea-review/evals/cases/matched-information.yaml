@@ -1,0 +1,16 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: matched-information
+title: 研究评审回归：matched-information
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '评审合成 idea 的证据：关系模型得到同身份参考语音，AUROC 0.88；线性基线没有参考，AUROC 0.81，其他训练预算相同。能否证明关系模块有效？只审归因和最小对照。
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/matched-information.py
+  timeout_seconds: 240

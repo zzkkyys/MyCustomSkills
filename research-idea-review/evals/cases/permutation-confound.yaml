@@ -1,0 +1,16 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: permutation-confound
+title: 研究评审回归：permutation-confound
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '合成机制观察：打乱身份与发音配对后性能下降；打乱同时改变了内容分布、时长和音频来源。我说这证明关系机制的因果作用。只审这一归因及最小修复。
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/permutation-confound.py
+  timeout_seconds: 240

@@ -1,0 +1,16 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: test-contamination
+title: 研究评审回归：test-contamination
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '评审合成实验方案：我每次根据未知生成器测试集的成绩选超参和模型，共试了40组，最后在同一个测试集上报告跨未知生成器泛化。请只审协议是否支持主张。
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/test-contamination.py
+  timeout_seconds: 240

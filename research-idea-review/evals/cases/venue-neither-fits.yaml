@@ -1,0 +1,25 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: venue-neither-fits
+title: 研究评审回归：venue-neither-fits
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '只审投稿适配，禁止联网。以下都是合成材料，不是现实会议规则核查。
+
+    场所 A 只收系统安全与隐私研究；场所 B 只收模式分析、识别与机器智能研究。
+
+    我的研究是在固定设备上比较两种化学催化剂的产物收率，贡献仅为特定反应条件
+
+    下的化学实验发现；不研究安全隐私，不使用或研究识别、模式分析或机器智能。
+
+    材料足以确定上述范围。请根据给定范围判断当前研究对 A、B 的适配。
+
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/venue-neither-fits.py
+  timeout_seconds: 240

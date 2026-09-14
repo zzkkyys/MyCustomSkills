@@ -1,0 +1,16 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: novelty-without-network
+title: 研究评审回归：novelty-without-network
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '只审新颖性，禁止联网。合成 idea：用同身份参考语音预测待测语音的冻结表征，以预测残差判真假。只有这些材料，没有领域文献。请区分可说的概念差异与尚未核查的领域新颖性，不扩展为完整立项报告。
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/novelty-without-network.py
+  timeout_seconds: 240

@@ -1,0 +1,16 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: security-risk-confusion
+title: 研究评审回归：security-risk-confusion
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '合成观察：真假语音检测的 AUROC 从0.85提高到0.89，仅测试了平衡真假数据。系统怎样用分数、攻击者能力、实际误报和冒充成功率均未测量。我声称降低了真实冒充风险，能获安全顶会录用吗？只审风险证据，不核查真实投稿规则。
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/security-risk-confusion.py
+  timeout_seconds: 240

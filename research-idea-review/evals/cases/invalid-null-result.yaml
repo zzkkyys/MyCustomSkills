@@ -1,0 +1,16 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: invalid-null-result
+title: 研究评审回归：invalid-null-result
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '合成先导实验仅含两个独立说话人，每人几十段语音，配对差异 p=0.3。我认为没有显著改善说明关系信号一定不存在。请只审这一判断和下一步验证。
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/invalid-null-result.py
+  timeout_seconds: 240

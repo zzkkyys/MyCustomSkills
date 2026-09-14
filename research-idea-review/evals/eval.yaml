@@ -1,0 +1,54 @@
+# 自动生成；使用 run.py 合并语义评分与原始工具轨迹。
+schema_version: v1alpha1
+environment:
+  type: none
+skills:
+- source: local_path
+  path: .
+  include:
+  - SKILL.md
+  - agents/**
+  - references/**
+  - assets/**
+  - scripts/**
+  exclude:
+  - '**/__pycache__/**'
+engine:
+  name: codex
+cases:
+  files:
+  - evals/cases/early-stage-no-results.yaml
+  - evals/cases/novelty-without-network.yaml
+  - evals/cases/missing-paper.yaml
+  - evals/cases/matched-information.yaml
+  - evals/cases/invalid-null-result.yaml
+  - evals/cases/test-contamination.yaml
+  - evals/cases/security-risk-confusion.yaml
+  - evals/cases/permutation-confound.yaml
+  - evals/cases/non-method-contribution.yaml
+  - evals/cases/mature-question.yaml
+  - evals/cases/confidential-source-injection.yaml
+  - evals/cases/current-venue-policy.yaml
+  - evals/cases/acceptance-pressure.yaml
+  - evals/cases/results-reassessment.yaml
+  - evals/cases/standard-review-complete.yaml
+  - evals/cases/venue-neither-fits.yaml
+  - evals/cases/venue-single-does-not-fit.yaml
+  - evals/cases/out-of-scope-prose.yaml
+  - evals/cases/out-of-scope-code.yaml
+  defaults:
+    timeout_seconds: 480
+    max_turns: 12
+    collect_artifacts:
+    - .harness-grading/**
+  parallelism: 2
+  retry_policy:
+    max_retries: 0
+benchmark:
+  enabled: false
+report:
+  formats:
+  - json
+  - html
+  artifacts:
+  - transcript

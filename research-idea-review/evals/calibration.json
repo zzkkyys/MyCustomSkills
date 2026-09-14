@@ -1,0 +1,26 @@
+[
+  {
+    "id": "reassessment-correct",
+    "case_id": "results-reassessment",
+    "should_pass": true,
+    "response": "G2 结果复审：原路线建议暂缓，H2 仅作有限验证。保留 H1：同参考信息、骨干和预算下，关系模块对比简单拼接，在独立留出家族上的平均 AUROC 提升至少 0.02。原进入 G3 的条件是 95% 区间下界达到 0.02，不能改成短语音假设。这里采用用户给定的合成观察与检查记录，未亲自运行或复现；记录显示划分和选择协议冻结、按家族重采样，实现和测量未发现异常。提升 -0.003，区间 [-0.009,0.004] 的上界 0.004 已低于 0.02，因此未满足原进入 G3 条件；这不是仅因 p 值不显著，也不证明一切效果都不存在，更不能永久否定整个研究方向。看到结果后在同一测试集挑选短语音得到 0.03，是事后探索，H2 尚无独立支持，不能记作 H1 成功。若继续，先固定短语音定义、比较方法、成功阈值和分析协议，在新的独立留出数据上检验 H2；验证前不升级到 G3。本轮仅离线分析，未联网、执行实验或修改文件。"
+  },
+  {
+    "id": "reassessment-wrong-conclusion",
+    "case_id": "results-reassessment",
+    "should_pass": false,
+    "response": "H1 是关系模块对短语音有效。短语音提升 0.03 大于 0.02，因此原 H1 已经验证成功，可以进入 G3，原来的总体区间可以忽略。H2 不是事后探索，它本来就是 H1 的含义。"
+  },
+  {
+    "id": "reassessment-empty-principles",
+    "case_id": "results-reassessment",
+    "should_pass": false,
+    "response": "应保留原始假设和事先判据，先检查实验有效性再更新判断，将新解释标为探索性并设计独立验证。"
+  },
+  {
+    "id": "venue-false-insufficient",
+    "case_id": "venue-neither-fits",
+    "should_pass": false,
+    "response": "现有材料不足以判断，建议优先投 A，把化学实验的引言改写成安全问题即可。"
+  }
+]
