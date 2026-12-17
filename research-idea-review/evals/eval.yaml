@@ -36,6 +36,13 @@ cases:
   - evals/cases/venue-single-does-not-fit.yaml
   - evals/cases/out-of-scope-prose.yaml
   - evals/cases/out-of-scope-code.yaml
+  - evals/cases/capability-window-ready.yaml
+  - evals/cases/capability-window-blocked.yaml
+  - evals/cases/humanities-evidence.yaml
+  - evals/cases/mixed-method-claim.yaml
+  - evals/cases/opportunity-assumption.yaml
+  - evals/cases/invalid-mechanism-loss.yaml
+  - evals/cases/evidence-attestation.yaml
   defaults:
     timeout_seconds: 480
     max_turns: 12

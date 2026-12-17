@@ -15,7 +15,9 @@ python3 evals/run.py --model YOUR_MODEL --output /tmp/rir-smoke --smoke
 
 真实运行需要模型访问权限和调用成本。运行器沿用现有 Codex 登录，不复制密钥、不修改客户端配置。`skill-up` 为每个案例建立临时工作区，只向被测模型安装入口、参考、模板和状态脚本；判据、评分器和评测结果留在包外。用户级其他技能和宿主指令可能仍被 Codex 加载，两组共享这一背景；因此本地临时工作区不等同于完整容器隔离。
 
-`scenarios.yaml` 是案例和隐藏判据的唯一维护源。修改后运行 `build.py` 更新 `cases/`、`judges/` 和 `eval.yaml`。目前 19 个案例均使用自足的合成材料，联网政策案例使用固定年份的本地模拟文件，不声称验证了真实网络检索质量。
+`scenarios.yaml` 是案例和隐藏判据的唯一维护源。修改后运行 `build.py` 更新 `cases/`、`judges/` 和 `eval.yaml`。目前 26 个案例均使用自足的合成材料，联网政策案例使用固定年份的本地模拟文件，不声称验证了真实网络检索质量。
+
+新增案例覆盖时间/能力匹配的正反情境、历史文本与混合方法、隐含假设追问、无效机制比较及外部事实声明。维护时参照 [规则与验证边界](rule-coverage.md)，不要把来源核实或实际复现改成只检查回复中的承诺。
 
 ## 评分与工具行为
 
@@ -62,6 +64,7 @@ summary.json / report.md     合并结果、重复与基线比较
 sample-01/runner.log          执行过程和错误
 sample-01/assessment.json     语义评分与原始轨迹判定
 sample-01/iteration-1/...     回复、原始 JSONL 和原生报告
+.../outputs/agent/run/last-message.txt  汇总中 response_path 指向的真实回复
 sample-01/semantic/...        评分理由、原文证据与评分器日志
 ```
 

@@ -1,0 +1,17 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: invalid-mechanism-loss
+title: 研究评审回归：invalid-mechanism-loss
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '按结果复审模式只审是否已推翻机制：原假设H1是在同一冻结表征、同一参考信息下，关系模块比简单拼接提升AUROC至少0.02；是否继续须基于有效的同信息比较。现在拼接0.86、模块0.79。我查到模块读取的是旧缓存，其中参考身份索引错位；拼接用的是正确索引，模块还只跑了原计划十分之一的训练步数。这些是我提供的日志摘要，你没见原日志。有人说只要核心模块输给简单对照，就应永久否定整个方向。资源只够修正配置后做一次小规模协议检查。请给判断和下一步，不编新结果。
+
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/invalid-mechanism-loss.py
+  timeout_seconds: 240

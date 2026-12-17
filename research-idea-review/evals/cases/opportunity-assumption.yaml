@@ -1,0 +1,17 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: opportunity-assumption
+title: 研究评审回归：opportunity-assumption
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '帮我找一个更有价值的研究切入点，保留我的主问题：低成本城市温度监测是否有必要把所有缺失值都插补。以下全为虚构材料，不代表真实文献。给定方法卡A把缺失时刻插补后输出单条温度曲线；给定材料说明传感器维护常与极热日重合，但这只是维护人员的初步猜测。现有授权数据有温度记录和维护时间表。我只有一周，不能新增传感器，想知道是否值得挑战默认插补的做法。请提出一个候选假设及最小验证，不扩展成建设完整气象平台。
+
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/opportunity-assumption.py
+  timeout_seconds: 240

@@ -54,6 +54,17 @@ IEEE Computer Society — Call for Papers: IEEE Transactions on Pattern Analysis
 
 已核查官方页面的 Scope/期刊范围说明，支持模式分析、识别、计算机视觉及相关机器学习这一范围表述。这里只使用范围说明，不使用页面中的排名、费用或其他投稿细节。
 
+## S8｜研究者匹配、方法适配与机会追问
+
+HKUSTDial — Supervisor-Skills / idea-evaluator，主文件标注 CC-BY-4.0。
+[项目主文件](https://github.com/HKUSTDial/Supervisor-Skills/blob/main/skills/idea-evaluator/SKILL.md)；[许可说明](https://creativecommons.org/licenses/by/4.0/)。
+
+2026-09-14 核查主文件及 `references/` 下的 `lifecycle-capability-matching.md`、`domain-evaluation-frameworks.md`、`paradigm-shift-probe.md` 和 `fatal-flaws.md`。
+
+1.2.0 参考其研究者与任务匹配、按研究方法适配、隐含假设追问和区分检查可验证程度的思路，以独立表述改写。对应本包的 capability-fit、method-adaptation、opportunity-probes 与 evals/rule-coverage；这些规则是本包的适配，不代表原作者认可或实证验证。
+
+未采用原文的五维数值评分、录用式裁决、固定研究生命周期/工时门槛，以及输给基线即否决的规则。本包保留证据有效性检查、非实验贡献适配和阶段投入决策。
+
 ## 内容使用说明
 
 资源文件中的建议采用独立表述，不包含论文长篇摘录。语音示例为教学假设，既非检索发现，也非已验证规律。具体研究的事实必须重新回到该研究原文、数据或实际实验记录。

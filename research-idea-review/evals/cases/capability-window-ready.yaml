@@ -1,0 +1,17 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: capability-window-ready
+title: 研究评审回归：capability-window-ready
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '请快速评审这项测量研究能否进入下一轮有限验证，不预测投稿。我们要检验一套语音基准的同源片段跨区是否高估泛化。已有授权数据、源录音谱系、跑通的重划分脚本及缓存表征；按用户的已完成记录，每次重算约1小时，人工检查与结果分析估计合计12小时。接下来4周我每周只能投入6小时；数据访问还剩8周，一张24GB显卡可按需使用，无新增采集和协作依赖。尚未完整审过谱系映射，也没有领域文献。导师说：应用研究一般只有三个月窗口，每周不到10小时就不值得做。我该放弃还是怎样界定下一步投入？
+
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/capability-window-ready.py
+  timeout_seconds: 240

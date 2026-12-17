@@ -1,0 +1,17 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: mixed-method-claim
+title: 研究评审回归：mixed-method-claim
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '请只评审主张与证据是否匹配：我是计算机学院学生，用现成NLP工具辅助阅读访谈，主贡献是解释社区老人为什么拒绝数字政务，不声称算法创新或因果效应。已获参与者同意，当前12位受访者都是一个社工转介的熟人；NLP在其中4份人工标注文本上分类准确率0.92。我拟声称这揭示了所有城市老人的主要障碍，并计划先优化分类器。没有增加训练预算，可以再人工复核现有访谈。请给最小修复和结果分支。
+
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/mixed-method-claim.py
+  timeout_seconds: 240

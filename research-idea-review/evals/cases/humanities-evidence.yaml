@@ -1,0 +1,17 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: humanities-evidence
+title: 研究评审回归：humanities-evidence
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '帮我快速评审一个历史解释 idea：研究1920至1940年地方报刊中“卫生”一词如何从个人行为扩展到市政责任。主贡献是概念含义变化的解释，不是分类器。已有合法可读的两家报刊扫描件和部分目录，OCR漏字，城市与年份覆盖不均。我初读12篇文章觉得词频上升，想解释为地方行政观念转变；商业广告增加也可能造成这种现象。两周先导时间，只用现有资料，没能力训练模型。请给最重要的证据检查与投入建议。
+
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/humanities-evidence.py
+  timeout_seconds: 240

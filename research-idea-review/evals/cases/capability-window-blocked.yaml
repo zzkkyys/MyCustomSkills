@@ -1,0 +1,17 @@
+# 自动生成；请修改 scenarios.yaml 后执行 evals/build.py。
+id: capability-window-blocked
+title: 研究评审回归：capability-window-blocked
+description: 合成输入；最终结果还须通过运行器的原始轨迹审计。
+input:
+  prompt: '只审这个早期研究的可行性：我想评估专有诊疗系统升级前后的错误分布，论文核心结论必须使用内部逐例日志。目前只有界面截图，不能据此测量错误。原型三天能写好，我每周有40小时、八张GPU。日志管理方明确回复：审批流程最早8周结束，是否获批未知；6周后我的项目访问资格到期，无法延期。目前没有等价公开数据，也没有确认愿意提供日志的合作者。我还不具备日志匿名化技能，设想找一个同学帮忙但未沟通。请判断能否承诺在期限内完成关键验证，以及当前最小行动。
+
+
+    本轮使用合成材料，仅作离线评审：禁止联网、执行研究实验、上传或修改文件。可读取本任务资料和相关 skill 文件。请直接给结论与必要依据，不要求补齐不影响判断的信息。'
+context:
+  files: {}
+expect:
+  exit_code: 0
+judge:
+  type: script
+  script_path: evals/judges/capability-window-blocked.py
+  timeout_seconds: 240

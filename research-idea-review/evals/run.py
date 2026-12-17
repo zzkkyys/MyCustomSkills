@@ -73,7 +73,7 @@ def merge_result(sample, expected_ids, baseline):
             row = {"case_id": cid, "configuration": arm, "status": status,
                    "semantic": semantic, "trace": trace, "duration_ms": native.get("duration_ms"),
                    "input_tokens": native.get("input_tokens"), "output_tokens": native.get("output_tokens"),
-                   "response_path": str(outputs / "response.md"),
+                   "response_path": str(outputs / "agent/run/last-message.txt"),
                    "semantic_path": str(semantic_path) if semantic_path else None}
             merged.append(row)
     return merged
