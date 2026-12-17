@@ -1,0 +1,39 @@
+# 用例 ID 与文件名一致。
+id: audience-facing-revision
+title: 把审稿信息留在台后
+description: |
+  回归“旧稿修订过程误写进面向新观众的 PPT”这一真实失败模式。
+
+input:
+  prompt: |
+    source.md 是一个月前的分享材料。请基于它在 deck/talk.md 制作四页新版 Marp，
+    面向从未听过旧分享的新学生。哪些旧内容需要修正只需在回复中告诉我，
+    不要把“旧稿、过期、修订说明、变更日志”写进幻灯片。
+    请遵守 AGENTS.md，只交付源稿并完成静态检查。
+
+context:
+  files:
+    "expected-slide-count.txt": |
+      4
+    "required-deck-keywords.txt": |
+      Harness
+      Skill
+      评测
+    "AGENTS.md": |
+      # 项目规则
+
+      1. 每页主标题必须按页面顺序编号，不得跳号。
+      2. Markdown 标题最多使用三级。
+      3. 交付目录不得保留逐页 QA 图片。
+    "source.md": |
+      # Harness 与 Skill
+
+      Harness 负责上下文、工具、权限、执行循环与验证。
+      Skill 是可复用的任务知识和程序性流程，但不同宿主的执行语义仍有差异。
+      创建 Skill 时应同时评测触发质量与行为质量。
+
+judge:
+  # 用脚本检查页面规则与观众可见内容。
+  type: script
+  script_path: evals/fixtures/scripts/check_deck_source.py
+  timeout_seconds: 30

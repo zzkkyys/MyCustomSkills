@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import shlex
 import shutil
 import subprocess
@@ -25,7 +26,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--force",
         action="store_true",
-        help="Overwrite existing output; image sequences may retain stale extra pages",
+        help="Overwrite existing output and replace an existing numbered image sequence",
     )
     parser.add_argument("--dry-run", action="store_true", help="Print the Marp command without executing it")
     return parser.parse_args()
@@ -51,7 +52,15 @@ def main() -> int:
 
     conflicts = [output]
     if args.format == "images":
-        conflicts = sorted(output.parent.glob(f"{output.stem}.*{output.suffix}"))
+        numbered_page = re.compile(
+            rf"^{re.escape(output.stem)}\.\d+{re.escape(output.suffix)}$",
+            re.IGNORECASE,
+        )
+        conflicts = [
+            path
+            for path in sorted(output.parent.glob(f"{output.stem}.*{output.suffix}"))
+            if numbered_page.fullmatch(path.name)
+        ]
     conflicts = [path for path in conflicts if path.exists()]
     if conflicts and not args.force and not args.dry_run:
         rendered = "\n".join(f"- {path}" for path in conflicts)
@@ -80,6 +89,10 @@ def main() -> int:
     print(shlex.join(command))
     if args.dry_run:
         return 0
+    if args.format == "images" and args.force:
+        for path in conflicts:
+            path.unlink()
+    output.parent.mkdir(parents=True, exist_ok=True)
     try:
         subprocess.run(command, check=True, cwd=deck.parent)
     except subprocess.CalledProcessError as exc:

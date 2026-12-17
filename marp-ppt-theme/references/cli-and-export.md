@@ -6,6 +6,7 @@
 - [VS Code 预览](#vs-code-预览)
 - [静态检查](#静态检查)
 - [CLI 导出](#cli-导出)
+- [最终交付门禁](#最终交付门禁)
 - [安全边界](#安全边界)
 - [常见问题](#常见问题)
 
@@ -39,6 +40,13 @@ python3 path/to/marp-ppt-theme/scripts/validate_deck.py ./my-slides/talk.md
 
 检查前置配置、主题文件、页面分隔、页面类、长标题、图片页语法、外部图片、HTML 容器空行和缺失的本地资源。静态检查不能发现所有视觉溢出，交付前仍需实际渲染。
 
+项目有额外规则时，把它们变成确定性门禁。例如：
+
+```bash
+python3 path/to/marp-ppt-theme/scripts/validate_deck.py talk.md \
+  --require-numbered-titles --max-heading-level 3 --strict
+```
+
 ## CLI 导出
 
 先安装 Marp CLI，并确保 `marp` 命令位于 `PATH`。使用随附脚本统一传入主题和 HTML 参数：
@@ -57,7 +65,7 @@ python3 path/to/marp-ppt-theme/scripts/render_deck.py ./my-slides/talk.md --form
 python3 path/to/marp-ppt-theme/scripts/validate_rendered_images.py ./my-slides/talk.md
 ```
 
-已有输出默认不覆盖；确认需要替换时增加 `--force`。逐页图片的 `--force` 会覆盖同名页面，但页数减少时可能遗留旧的高页码文件，因此回归检查宜输出到空目录。若 `marp` 不在 `PATH`，可用 `--marp-command /path/to/marp` 指定可执行文件。
+已有输出默认不覆盖；确认需要替换时增加 `--force`。对逐页图片使用 `--force` 时，脚本会先删除与当前输出基名严格匹配的旧编号序列，避免页数减少后遗留高页码文件。回归检查仍应输出到本轮新建的临时目录，与正式交付物隔离。若 `marp` 不在 `PATH`，可用 `--marp-command /path/to/marp` 指定可执行文件。
 
 也可直接调用 Marp：
 
@@ -69,6 +77,17 @@ marp --theme-set ./themes/blue.css --html --allow-local-files --images png talk.
 ```
 
 从演示目录执行直接命令，或给主题、演示稿和输出文件传入绝对路径。
+
+## 最终交付门禁
+
+逐页视觉检查通过并删除临时页面图片后，核对源稿与最终产物：
+
+```bash
+python3 path/to/marp-ppt-theme/scripts/validate_delivery.py talk.md \
+  --artifact talk.pptx
+```
+
+对于 PPTX，脚本会核对内部幻灯片序列与源稿页数；默认还会拒绝源稿目录中残留的 `talk-pages.NNN.png/jpg/jpeg`。如果逐页图片本身就是用户要求的交付格式，增加 `--allow-page-images`。项目要求连续标题编号或限制标题层级时，可同时传入与静态检查相同的规则参数。
 
 ## 安全边界
 

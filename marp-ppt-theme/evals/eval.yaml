@@ -1,0 +1,42 @@
+# skill-up 评测配置版本。
+schema_version: v1alpha1
+
+environment:
+  # 用例只需本地临时工作区。
+  type: none
+
+skills:
+  # 安装当前 Skill，不把评测文件暴露给被测智能体。
+  - source: local_path
+    path: .
+    include:
+      - SKILL.md
+      - "references/**"
+      - "scripts/**"
+      - "assets/**"
+
+engine:
+  # 使用本机 Codex 执行真实文件任务。
+  name: codex
+
+cases:
+  # 覆盖创建、修复和面向观众改写三类核心行为。
+  files:
+    - evals/cases/create-with-project-rules.yaml
+    - evals/cases/repair-invalid-deck.yaml
+    - evals/cases/audience-facing-revision.yaml
+  defaults:
+    timeout_seconds: 300
+    max_turns: 12
+    collect_artifacts:
+      - "deck/**"
+    expect:
+      exit_code: 0
+      files_exist:
+        - deck/talk.md
+        - deck/themes/blue.css
+  parallelism: 1
+
+report:
+  # JSON 便于回归比较，HTML 可直接查看证据。
+  formats: [json, html]

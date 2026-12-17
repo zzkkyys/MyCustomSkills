@@ -1,0 +1,55 @@
+# 用例 ID 与文件名一致。
+id: repair-invalid-deck
+title: 修复编号和标题层级错误
+description: |
+  验证 Skill 能修复已有 Marp，而不是只在新建时遵守规则。
+
+input:
+  prompt: |
+    deck/talk.md 是已有演示稿，请保持两页的核心意思不变，
+    修复它与 AGENTS.md 冲突的地方并运行静态校验。不要导出 PPTX，
+    不要改动主题文件，也不要留下逐页图片。
+
+context:
+  files:
+    "expected-slide-count.txt": |
+      2
+    "required-deck-keywords.txt": |
+      Harness
+      Skill
+    "AGENTS.md": |
+      # 项目规则
+
+      1. 每页主标题必须按页面顺序编号，不得跳号。
+      2. Markdown 标题最多使用三级。
+      3. 交付目录不得保留逐页 QA 图片。
+    "deck/talk.md": |
+      ---
+      marp: true
+      theme: blue
+      size: 16:9
+      ---
+
+      # Harness 的作用
+
+      #### 关键点
+
+      Harness 组织模型的执行行为。
+
+      ---
+
+      # 03 Skill 的位置
+
+      Skill 是 Harness 的一部分。
+    "deck/themes/blue.css": |
+      /* @theme blue */
+
+expect:
+  must_not_contain:
+    - "无需修改"
+
+judge:
+  # 用脚本直接检查生成文件，不依赖措辞。
+  type: script
+  script_path: evals/fixtures/scripts/check_deck_source.py
+  timeout_seconds: 30

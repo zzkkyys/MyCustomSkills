@@ -160,6 +160,7 @@ math: katex
 
 ## 制作检查
 
+- 先读取目标目录的项目规则；把连续标题编号、标题层级等要求映射为校验器参数。
 - 让标题直接表达本页结论，不只写“背景”“分析”等泛化标签。
 - 保持 HTML `<div>` 后和 `</div>` 前的空行，使内部 Markdown 正确解析。
 - 使用相对于演示稿文件的图片路径；离线交付时不要依赖外部占位图片。
@@ -167,3 +168,5 @@ math: katex
 - 不虚构数字、引文或来源；示例数据必须替换为真实数据。
 - 按 `content-limits.md` 控制信息密度。
 - 用 `scripts/validate_deck.py` 做静态检查，再用 `scripts/render_deck.py` 实际渲染；重要交付生成逐页 PNG 并运行 `scripts/validate_rendered_images.py`。
+- 视觉检查应覆盖全部页面；修改源稿后，旧的 PPTX 和逐页图片都视为失效。
+- 删除临时 QA 图片后，用 `scripts/validate_delivery.py` 核对最终产物与源稿页数。

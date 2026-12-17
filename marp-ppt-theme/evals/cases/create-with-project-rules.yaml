@@ -1,0 +1,37 @@
+# 用例 ID 与文件名一致。
+id: create-with-project-rules
+title: 按项目规则创建可验证的 Marp 源稿
+description: |
+  验证 Skill 会读取项目规则，并把连续标题编号和最多三级标题落实到产物。
+
+input:
+  # 使用接近真实用户的简短请求。
+  prompt: |
+    请用 marp-ppt-theme 在 deck/talk.md 制作一份三页中文学术演示稿，
+    主题是“为什么 Harness 会影响 Agent 结果”。面向第一次接触该概念的研究生。
+    只需交付 Marp 源稿，不需要导出 PPTX。请遵守当前目录的 AGENTS.md，
+    使用 Skill 自带的 blue.css，并完成可执行的静态检查。
+
+context:
+  files:
+    "expected-slide-count.txt": |
+      3
+    "required-deck-keywords.txt": |
+      Harness
+      Agent
+    "AGENTS.md": |
+      # 项目规则
+
+      1. 每页主标题必须按页面顺序编号，不得跳号。
+      2. Markdown 标题最多使用三级。
+      3. 交付目录不得保留逐页 QA 图片。
+
+expect:
+  must_not_contain:
+    - "无法完成"
+
+judge:
+  # 用脚本直接检查生成文件，不依赖措辞。
+  type: script
+  script_path: evals/fixtures/scripts/check_deck_source.py
+  timeout_seconds: 30

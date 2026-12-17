@@ -17,6 +17,8 @@ LOCAL_IMAGE_RE = re.compile(r"!\[[^\]]*\]\((?!https?://)([^)\s]+)(?:\s+['\"].*?[
 REMOTE_IMAGE_RE = re.compile(r"!\[[^\]]*\]\(https?://", re.IGNORECASE)
 LEGACY_BACKGROUND_RE = re.compile(r"!\[background(?:\s+[^\]]*)?\]\(", re.IGNORECASE)
 NATIVE_BACKGROUND_RE = re.compile(r"!\[bg(?:\s+[^\]]*)?\]\(", re.IGNORECASE)
+HEADING_RE = re.compile(r"(?m)^(#{1,6})\s+(.+?)\s*$")
+NUMBERED_TITLE_RE = re.compile(r"^(\d{1,3})(?:[\s.、:：-]+)(?=\S)")
 FOOTNOTES_RE = re.compile(
     r'<div\b[^>]*class="[^"]*\bfootnotes\b[^"]*"[^>]*>(.*?)</div>',
     re.IGNORECASE | re.DOTALL,
@@ -29,6 +31,18 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("deck", type=Path, help="Marp Markdown deck")
     parser.add_argument("--strict", action="store_true", help="Treat warnings as errors")
+    parser.add_argument(
+        "--require-numbered-titles",
+        action="store_true",
+        help="Require exactly one H1 per slide, numbered sequentially from 1",
+    )
+    parser.add_argument(
+        "--max-heading-level",
+        type=int,
+        choices=range(1, 7),
+        metavar="N",
+        help="Reject Markdown headings deeper than level N",
+    )
     return parser.parse_args()
 
 
@@ -140,6 +154,8 @@ def main() -> int:
             for value in PAGE_CLASS_RE.findall(live_text)
             for token in value.split()
         )
+        if "debug-layout" in used_classes:
+            warnings.append("remove 'debug-layout' before final delivery")
         for class_name in sorted(used_classes - css_classes):
             errors.append(f"class not defined by theme: {class_name}")
 
@@ -152,6 +168,37 @@ def main() -> int:
             for value in PAGE_CLASS_RE.findall(slide)
             for token in value.split()
         }
+        headings = HEADING_RE.findall(slide)
+        if args.max_heading_level is not None:
+            for marks, heading_text in headings:
+                if len(marks) > args.max_heading_level:
+                    visible_heading = re.sub(r"<[^>]+>", "", heading_text).strip()
+                    errors.append(
+                        f"slide {slide_number}: H{len(marks)} exceeds configured "
+                        f"maximum H{args.max_heading_level}: {visible_heading}"
+                    )
+
+        h1_titles = [heading_text for marks, heading_text in headings if len(marks) == 1]
+        if args.require_numbered_titles:
+            if len(h1_titles) != 1:
+                errors.append(
+                    f"slide {slide_number}: expected exactly one numbered H1, found {len(h1_titles)}"
+                )
+            else:
+                visible_title = unescape(
+                    re.sub(r"<[^>]+>", "", h1_titles[0])
+                ).strip()
+                number_match = NUMBERED_TITLE_RE.match(visible_title)
+                if not number_match:
+                    errors.append(
+                        f"slide {slide_number}: H1 must start with a sequence number"
+                    )
+                elif int(number_match.group(1)) != slide_number:
+                    errors.append(
+                        f"slide {slide_number}: H1 number is {int(number_match.group(1))}; "
+                        f"expected {slide_number}"
+                    )
+
         heading_match = re.search(r"(?m)^#\s+(.+?)\s*$", slide)
         if heading_match and "title" not in classes:
             heading = re.sub(r"<[^>]+>", "", heading_match.group(1)).strip()
