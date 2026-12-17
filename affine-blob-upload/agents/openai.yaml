@@ -1,0 +1,6 @@
+interface:
+  display_name: "AFFiNE Blob Upload"
+  short_description: "上传本地图片/附件到 AFFiNE 并插入文档，绕开 base64 上下文限制"
+  default_prompt: "使用 $affine-blob-upload 把这些本地图片上传到我的 AFFiNE workspace 并插入对应文档。"
+policy:
+  allow_implicit_invocation: true

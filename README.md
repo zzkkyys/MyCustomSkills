@@ -37,6 +37,12 @@ ln -s "$PWD/marp-ppt-theme"          ~/.claude/skills/marp-ppt-theme
 
 `research-idea-review` 当前版本为 **1.2.0**。[使用说明](research-idea-review/README.md) 包含调用示例、运行入口和验证结果；[评测说明](research-idea-review/evals/README.md) 介绍 26 个离线合成案例、评分器校准、结果保存与中断恢复。真实文献检索质量需另行验证。
 
+### 知识库与迁移
+
+| Skill | 用途 |
+|---|---|
+| [affine-blob-upload](affine-blob-upload/) | 把本地图片/附件上传到 AFFiNE 并插入文档。核心是绕开「agent 直接调 `upload_blob` 需逐 token 生成 base64、约 50–70 KB 就撑爆单次回复」的硬限制——改由 Python 驱动 affine-mcp（JSON-RPC over stdio），base64 在进程内闭环，700 KB 与 7 KB 成本相同、字节级校验。含上传、占位回填、收尾校验三个脚本，以及 **Obsidian→AFFiNE 批量迁移手册**：两趟建档拿 docId、`[[wikilink]]` 转原生文档链接（含「自定义显示名必然丢失」的处理）、callout/frontmatter/dataviewjs 降级、侧边栏归置。凭据始终由 affine-mcp 自行读取，脚本不接触 |
+
 ### 演示文稿
 
 | Skill | 用途 |
